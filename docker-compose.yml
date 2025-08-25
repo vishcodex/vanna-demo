@@ -1,0 +1,36 @@
+version: '3.8'
+
+services:
+  # PostgreSQL with finance database (ARM64 compatible)
+  postgres:
+    image: postgres:15-alpine
+    container_name: finance-postgres
+    environment:
+      - POSTGRES_DB=FinanceDemo
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=FinanceDemo123!
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./sql/init:/docker-entrypoint-initdb.d
+    networks:
+      - vanna-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d FinanceDemo"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+
+  # Note: ChromaDB is now used locally (no server needed)
+  # This simplifies the setup and reduces resource usage
+
+  # Note: Ollama removed - now using OpenRouter for LLM
+  # This reduces resource usage and eliminates model download requirements
+
+volumes:
+  postgres_data:
+
+networks:
+  vanna-network:
+    driver: bridge

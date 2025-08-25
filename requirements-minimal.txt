@@ -1,0 +1,15 @@
+# Minimal requirements for testing
+sqlalchemy>=2.0.0
+pg8000>=1.30.0
+pandas>=2.0.0
+numpy>=1.26.0
+python-dotenv>=1.0.0
+requests>=2.31.0
+
+# Optional for full functionality
+streamlit>=1.29.0
+plotly>=5.17.0
+qdrant-client>=1.7.0
+
+# Vanna AI (install last)
+vanna[all]>=0.5.5

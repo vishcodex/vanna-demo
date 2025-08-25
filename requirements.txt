@@ -1,0 +1,29 @@
+# Vanna AI and core dependencies
+vanna[all]==0.5.5
+
+# Database connectors (pure Python, no compilation needed)
+pg8000==1.30.3
+sqlalchemy==2.0.23
+
+# Vector store
+chromadb>=0.4.0
+
+# LLM integration
+openai>=1.0.0
+
+# Data processing
+pandas==2.1.4
+numpy>=1.24.0,<2.0.0
+
+# Web interface (optional)
+streamlit==1.29.0
+plotly==5.17.0
+
+# Utilities
+python-dotenv==1.0.0
+requests==2.31.0
+tqdm==4.66.1
+
+# Development
+jupyter==1.0.0
+ipykernel==6.27.1
